@@ -13,6 +13,31 @@ import { InfoButton } from '../../components/ui/InfoButton'
 import { formatINR, formatDate } from '../../lib/formatters'
 import { supabase } from '../../lib/supabase'
 
+// ── Classic Square Stat Card (Top 2-Column Grid) ───────────
+function SquareStatCard({ label, value, icon: Icon, color, sub, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      type="button"
+      className={[
+        'text-left w-full bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col justify-between',
+        onClick ? 'active:scale-95 transition-transform cursor-pointer hover:border-gray-200' : ''
+      ].join(' ')}
+    >
+      <div className="flex items-start justify-between mb-2">
+        <div className={['w-9 h-9 rounded-xl flex items-center justify-center shadow-sm', color].join(' ')}>
+          <Icon className="h-5 w-5 text-white" />
+        </div>
+      </div>
+      <div>
+        {value && <p className="text-xl font-bold text-gray-900 leading-tight truncate">{value}</p>}
+        {label && <p className="text-xs font-bold text-gray-800 mt-1 truncate">{label}</p>}
+        {sub && <p className="text-xs text-gray-400 mt-1 truncate">{sub}</p>}
+      </div>
+    </button>
+  )
+}
+
 // ── Horizontal Rectangular Stat Card ────────────────────────
 function StatCard({ label, value, icon: Icon, color, sub, onClick }) {
   return (
@@ -143,24 +168,26 @@ export function ProjectDashboard() {
         )}
 
         <div className="pb-32">
-          {/* Rectangular Summary Cards */}
-          <div className="space-y-2.5 mb-5">
-            <StatCard
+          {/* Classic Square Widgets: Total Received & Total Expenses */}
+          <div className="grid grid-cols-2 gap-3 mb-2.5">
+            <SquareStatCard
               label="Total Received"
               value={formatINR(stats?.totalReceived)}
               icon={TrendingUp}
               color="bg-green-500"
-              sub="Tap to view client payments & advances"
               onClick={() => navigate(`/projects/${id}/income`)}
             />
-            <StatCard
+            <SquareStatCard
               label="Total Expenses"
               value={formatINR(stats?.totalExpenses)}
               icon={TrendingDown}
               color="bg-red-500"
-              sub={stats?.lastTransactionDate ? `Last: ${formatDate(stats.lastTransactionDate)} · Tap for list` : 'Tap to view all expenses'}
               onClick={() => navigate(`/projects/${id}/expenses`)}
             />
+          </div>
+
+          {/* Rectangular Summary Cards */}
+          <div className="space-y-2.5 mb-5">
             <StatCard
               label="Current Balance"
               value={formatINR(balance)}

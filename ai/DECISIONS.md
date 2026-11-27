@@ -46,3 +46,10 @@ This file tracks specific, atomic decisions made during the development of SiteL
 - Removed the "Site Photos" card from the dashboard.
 - In `SitePlans.jsx`: Reordered sections so "Site Overview" (built-up area & floor breakdown) is at the very top; renamed "Base Construction" to "Construction Cost" and "Estimated Extra Work" to "Extra Work Cost".
 **Status:** Implemented.
+
+## Dec-008: Hybrid Dashboard Cards (Square Top Widgets + Rectangular Details)
+**Context:** The user requested returning "Total Received" and "Total Expenses" to the classic square widget layout of the old UI while keeping the other dashboard cards (Current Balance, Site Details, Expense Charts, PDF Reports) as horizontal rectangles.
+**Decision:**
+- Created `SquareStatCard` and arranged "Total Received" and "Total Expenses" side-by-side in a 2-column grid (`grid-cols-2 gap-3 mb-2.5`) with top icon, large bold value, and label.
+- Kept Current Balance, Site Details, Expense Charts, and PDF Reports as full-width horizontal rectangular cards.
+**Status:** Implemented.

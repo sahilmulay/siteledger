@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- Dashboard Summary Layout: Restored classic 2-column square widgets for "Total Received" and "Total Expenses" as in the original UI, while retaining wide horizontal rectangular cards for Current Balance, Site Details, Expense Charts, and PDF Reports.
 - Dashboard Cards Redesign: Transformed `ProjectDashboard` stat cards from small 2-column square cubes into horizontal rectangular cards with clear numeric legibility for mobile screens.
 - Site Details Simplification (`SitePlans.jsx`):
   - Moved **Site Overview** card (built-up area and floor breakdown) to the very top.
